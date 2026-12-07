@@ -1,0 +1,122 @@
+---
+import { messages, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const h = messages[lang].hero;
+---
+<section class="hero">
+  <div class="inner">
+    <div class="text">
+      <p class="label"><span class="dot" aria-hidden="true"></span>{h.label}</p>
+      <h1>{h.title}</h1>
+      <p class="sub">{h.sub}</p>
+      <div class="buttons">
+        <a class="btn primary" href="#projects">{h.cta1}</a>
+        <a class="btn secondary" href="#contact">{h.cta2}</a>
+      </div>
+    </div>
+    <aside aria-label={h.panelTitle}>
+      <div class="panel-head"><span>{h.panelTitle}</span><b>{h.panelStatus}</b></div>
+      <ol>
+        {h.nodes.map((node, i) => (
+          <li><span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span>{node}</span></li>
+        ))}
+      </ol>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .hero {
+    border-bottom: 1px solid var(--color-line);
+    background-color: var(--color-bg);
+    background-image:
+      linear-gradient(rgba(56, 225, 255, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 225, 255, 0.07) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--space-8) var(--gutter);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-7);
+  }
+  .text { flex: 1 1 480px; min-width: 0; }
+  .label {
+    margin: 0 0 var(--space-5);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--color-accent);
+  }
+  .dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: var(--space-3);
+    border-radius: 50%;
+    background: var(--color-accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .dot { animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(38px, 10.5vw, 88px);
+    line-height: 1.03;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+  }
+  .sub { margin: var(--space-5) 0 0; max-width: 560px; font-size: 18px; color: var(--color-text-2); }
+  .buttons { margin-top: var(--space-6); display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 26px;
+    border-radius: var(--radius-md);
+    font-size: 16px;
+    text-decoration: none;
+  }
+  .primary { background: var(--color-accent); color: var(--color-on-accent); font-weight: 700; }
+  .primary:hover { background: var(--color-accent-hover); color: var(--color-on-accent); }
+  .secondary { border: 1px solid var(--color-line-strong); color: var(--color-text); font-weight: 500; }
+  .secondary:hover { border-color: var(--color-accent); color: var(--color-text); }
+
+  aside {
+    flex: 1 1 320px;
+    min-width: 0;
+    max-width: 480px;
+    padding: var(--space-5);
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-top: 2px solid var(--color-accent);
+    border-radius: 22px;
+  }
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--color-text-3);
+  }
+  .panel-head b { font-weight: 400; color: var(--color-accent); }
+  ol { margin: 0; padding: 0; list-style: none; }
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: 13px 0;
+    border-top: 1px solid var(--color-line);
+    font-size: 17px;
+  }
+  .num { min-width: 26px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; color: var(--color-accent); }
+</style>
