@@ -25,10 +25,62 @@ export const fr = {
     title: 'Ce que je peux faire pour vous.',
     rate: 'Tarif : sur devis',
     items: [
-      { title: 'Soutien scolaire', desc: 'Maths, physique, chimie et français, du primaire à la Terminale. À domicile ou en ligne.' },
-      { title: 'Informatique pour tous', desc: 'Bureautique, bases de programmation et initiation au numérique, du débutant au confirmé.' },
-      { title: 'Formation DevOps & IoT', desc: 'Docker, Git, CI/CD, ESP32 et Arduino, avec des projets concrets.' },
-      { title: 'Solutions IoT sur mesure', desc: 'Surveillance, alertes et automatisation pour les petits commerces.' },
+      {
+        title: 'Soutien scolaire',
+        desc: 'Maths, physique, chimie et français, pour les élèves du primaire à la Terminale.',
+        details: [
+          { label: 'Format', value: 'À domicile (tout Douala, transport à la charge du client), en ligne ou, prochainement, dans mon centre ; en individuel ou en groupe de 6' },
+          { label: 'Séances', value: '2 à 3 h selon le cours' },
+          { label: 'Disponibilités', value: 'Jours fixés selon ma disponibilité : en semaine à partir de 18 h (flexible) ; week-end de 16 h à 20 h 30' },
+        ],
+      },
+      {
+        title: 'Informatique pour tous',
+        desc: 'Bureautique, bases de programmation et initiation au numérique, du débutant au confirmé.',
+        details: [
+          { label: 'Pour qui', value: 'Tout le monde, aucun niveau exigé' },
+          { label: 'Format', value: 'À domicile (tout Douala, transport à la charge du client), en ligne ou, prochainement, dans mon centre ; en individuel ou en groupe' },
+        ],
+      },
+      {
+        title: 'Formation DevOps & IoT',
+        desc: 'Docker, Git, CI/CD, ESP32 et Arduino, avec des projets concrets.',
+        details: [
+          { label: 'Pour qui', value: 'Tout le monde' },
+          { label: 'Prérequis', value: 'Probatoire ou GCE au minimum, et un ordinateur personnel' },
+          { label: 'Format', value: 'À domicile, en ligne ou, prochainement, dans mon centre ; en individuel ou en groupe' },
+        ],
+      },
+      {
+        title: 'Solutions IoT sur mesure',
+        desc: 'Surveillance, alertes et automatisation pour les petits commerces.',
+        details: [
+          { label: 'Pour qui', value: 'Petits commerces, en priorité les boutiques' },
+          { label: 'Format', value: 'Sur mesure, selon vos besoins' },
+        ],
+      },
+      {
+        title: 'Développement de solutions IT',
+        desc: 'Sites web, Odoo Community, modules sur mesure et autres solutions informatiques.',
+        details: [
+          { label: 'Exemples', value: 'Sites web, Odoo Community, modules Odoo sur mesure' },
+          { label: 'Format', value: 'Sur mesure, selon vos besoins' },
+        ],
+      },
+      {
+        title: 'Ordinateurs et consommables',
+        desc: 'Ordinateurs et consommables informatiques, fournis sur commande.',
+        details: [
+          { label: 'Délai', value: '6 à 8 semaines minimum, car la commande est faite à l’étranger' },
+        ],
+      },
+      {
+        title: 'Caméras de surveillance',
+        desc: 'Fourniture et installation de caméras de surveillance.',
+        details: [
+          { label: 'Délai', value: '6 à 8 semaines minimum, car la commande est faite à l’étranger' },
+        ],
+      },
     ],
   },
   projects: {

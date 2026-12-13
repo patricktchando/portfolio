@@ -5,7 +5,7 @@ import ServiceIcon from './ServiceIcon.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = messages[lang].services;
-const icons = ['tutoring', 'computing', 'training', 'iot'] as const;
+const icons = ['tutoring', 'computing', 'training', 'iot', 'code', 'hardware', 'camera'] as const;
 ---
 <section id="services">
   <div class="inner">
@@ -17,6 +17,14 @@ const icons = ['tutoring', 'computing', 'training', 'iot'] as const;
           <span class="icon"><ServiceIcon name={icons[i]} size={40} /></span>
           <h3>{item.title}</h3>
           <p class="desc">{item.desc}</p>
+          <dl class="details">
+            {item.details.map((d) => (
+              <div class="row">
+                <dt>{d.label}</dt>
+                <dd>{d.value}</dd>
+              </div>
+            ))}
+          </dl>
           <p class="rate">{s.rate}</p>
         </article>
       ))}
@@ -36,9 +44,8 @@ const icons = ['tutoring', 'computing', 'training', 'iot'] as const;
     letter-spacing: -0.03em;
     font-weight: 700;
   }
-  .cards { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--space-4); }
   .card {
-    flex: 1 1 240px;
     min-width: 0;
     display: flex;
     flex-direction: column;
@@ -50,7 +57,11 @@ const icons = ['tutoring', 'computing', 'training', 'iot'] as const;
   }
   .icon { color: var(--color-accent); line-height: 0; }
   h3 { margin: 0; font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; }
-  .desc { margin: 0; flex-grow: 1; font-size: 16px; color: var(--color-text-2); }
+  .desc { margin: 0; font-size: 16px; color: var(--color-text-2); }
+  .details { margin: 0; flex-grow: 1; display: flex; flex-direction: column; gap: var(--space-2); }
+  .row { display: flex; flex-direction: column; gap: 2px; }
+  dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent); }
+  dd { margin: 0; font-size: 15px; color: var(--color-text); }
   .rate {
     margin: 0;
     padding-top: var(--space-3);

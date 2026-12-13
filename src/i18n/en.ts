@@ -27,10 +27,62 @@ export const en: Messages = {
     title: 'What I can do for you.',
     rate: 'Rate: on request',
     items: [
-      { title: 'School tutoring', desc: 'Maths, physics, chemistry and French, from primary school up to Terminale (Grade 12). At home or online.' },
-      { title: 'Computing for everyone', desc: 'Office tools, programming basics and digital literacy, from beginner to advanced.' },
-      { title: 'DevOps & IoT training', desc: 'Docker, Git, CI/CD, ESP32 and Arduino, with hands-on projects.' },
-      { title: 'Custom IoT solutions', desc: 'Monitoring, alerts and automation for small businesses.' },
+      {
+        title: 'School tutoring',
+        desc: 'Maths, physics, chemistry and French, for students from primary school up to Terminale (Grade 12).',
+        details: [
+          { label: 'Format', value: 'At home (anywhere in Douala, transport covered by the client), online or, soon, at my centre; one-to-one or in groups of 6' },
+          { label: 'Sessions', value: '2 to 3 hours depending on the subject' },
+          { label: 'Availability', value: 'Days set according to my schedule: weekdays from 6 pm (flexible); weekends from 4 pm to 8:30 pm' },
+        ],
+      },
+      {
+        title: 'Computing for everyone',
+        desc: 'Office tools, programming basics and digital literacy, from beginner to advanced.',
+        details: [
+          { label: 'Who for', value: 'Everyone, no prior level required' },
+          { label: 'Format', value: 'At home (anywhere in Douala, transport covered by the client), online or, soon, at my centre; one-to-one or in groups' },
+        ],
+      },
+      {
+        title: 'DevOps & IoT training',
+        desc: 'Docker, Git, CI/CD, ESP32 and Arduino, with hands-on projects.',
+        details: [
+          { label: 'Who for', value: 'Everyone' },
+          { label: 'Requirements', value: 'Probatoire or GCE at least, and a personal computer' },
+          { label: 'Format', value: 'At home, online or, soon, at my centre; one-to-one or in groups' },
+        ],
+      },
+      {
+        title: 'Custom IoT solutions',
+        desc: 'Monitoring, alerts and automation for small businesses.',
+        details: [
+          { label: 'Who for', value: 'Small businesses, mainly shops' },
+          { label: 'Format', value: 'Tailor-made, based on your needs' },
+        ],
+      },
+      {
+        title: 'IT solutions development',
+        desc: 'Websites, Odoo Community, custom modules and other IT solutions.',
+        details: [
+          { label: 'Examples', value: 'Websites, Odoo Community, custom Odoo modules' },
+          { label: 'Format', value: 'Tailor-made, based on your needs' },
+        ],
+      },
+      {
+        title: 'Computers and supplies',
+        desc: 'Computers and IT supplies, supplied to order.',
+        details: [
+          { label: 'Lead time', value: '6 to 8 weeks minimum, as the order is placed abroad' },
+        ],
+      },
+      {
+        title: 'Security cameras',
+        desc: 'Supply and installation of security cameras.',
+        details: [
+          { label: 'Lead time', value: '6 to 8 weeks minimum, as the order is placed abroad' },
+        ],
+      },
     ],
   },
   projects: {
