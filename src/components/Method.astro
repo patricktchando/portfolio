@@ -1,0 +1,60 @@
+---
+import { messages, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const m = messages[lang].method;
+---
+<section id="method">
+  <div class="inner">
+    <p class="label">{m.label}</p>
+    <h2>{m.title}</h2>
+    <p class="sub">{m.sub}</p>
+    <ol class="steps">
+      {m.steps.map((step) => <li>{step}</li>)}
+    </ol>
+  </div>
+</section>
+
+<style>
+  section { border-bottom: 1px solid var(--color-line); scroll-margin-top: var(--space-5); }
+  .inner { max-width: var(--max-width); margin: 0 auto; padding: var(--space-8) var(--gutter); }
+  .label { margin: 0 0 var(--space-4); font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.12em; color: var(--color-accent); }
+  h2 {
+    margin: 0 0 var(--space-4);
+    max-width: 760px;
+    font-size: clamp(30px, 8vw, 54px);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+  }
+  .sub { margin: 0 0 var(--space-7); max-width: 680px; font-size: 18px; color: var(--color-text-2); }
+  .steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: n;
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  }
+  .steps li {
+    counter-increment: n;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    font-size: 17px;
+    font-weight: 500;
+  }
+  .steps li::before {
+    content: counter(n, decimal-leading-zero);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    color: var(--color-accent);
+  }
+</style>
