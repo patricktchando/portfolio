@@ -27,20 +27,93 @@ export const en: Messages = {
     title: 'What I can do for you.',
     rate: 'Rate: on request',
     items: [
-      { title: 'School tutoring', desc: 'Maths, physics, chemistry and French, from primary school up to Terminale (Grade 12). At home or online.' },
-      { title: 'Computing for everyone', desc: 'Office tools, programming basics and digital literacy, from beginner to advanced.' },
-      { title: 'DevOps & IoT training', desc: 'Docker, Git, CI/CD, ESP32 and Arduino, with hands-on projects.' },
-      { title: 'Custom IoT solutions', desc: 'Monitoring, alerts and automation for small businesses.' },
+      {
+        title: 'School tutoring',
+        desc: 'Maths, physics, chemistry and French, for students from primary school up to Terminale (Grade 12).',
+        details: [
+          { label: 'Format', value: 'At home (anywhere in Douala, transport covered by the client), online or, soon, at my centre; one-to-one or in groups of 6' },
+          { label: 'Sessions', value: '2 to 3 hours depending on the subject' },
+          { label: 'Availability', value: 'Days set according to my schedule: weekdays from 6 pm (flexible); weekends from 4 pm to 8:30 pm' },
+        ],
+      },
+      {
+        title: 'Computing for everyone',
+        desc: 'Office tools, programming basics and digital literacy, from beginner to advanced.',
+        details: [
+          { label: 'Who for', value: 'Everyone, no prior level required' },
+          { label: 'Format', value: 'At home (anywhere in Douala, transport covered by the client), online or, soon, at my centre; one-to-one or in groups' },
+        ],
+      },
+      {
+        title: 'DevOps & IoT training',
+        desc: 'Docker, Git, CI/CD, ESP32 and Arduino, with hands-on projects.',
+        details: [
+          { label: 'Who for', value: 'Everyone' },
+          { label: 'Requirements', value: 'Probatoire or GCE at least, and a personal computer' },
+          { label: 'Format', value: 'At home, online or, soon, at my centre; one-to-one or in groups' },
+        ],
+      },
+      {
+        title: 'Custom IoT solutions',
+        desc: 'Monitoring, alerts and automation for small businesses.',
+        details: [
+          { label: 'Who for', value: 'Small businesses, mainly shops' },
+          { label: 'Format', value: 'Tailor-made, based on your needs' },
+        ],
+      },
+      {
+        title: 'IT solutions development',
+        desc: 'Websites, Odoo Community, custom modules and other IT solutions.',
+        details: [
+          { label: 'Examples', value: 'Websites, Odoo Community, custom Odoo modules' },
+          { label: 'Format', value: 'Tailor-made, based on your needs' },
+        ],
+      },
+      {
+        title: 'Computers and supplies',
+        desc: 'Computers and IT supplies, supplied to order.',
+        details: [
+          { label: 'Lead time', value: '6 to 8 weeks minimum, as the order is placed abroad' },
+        ],
+      },
+      {
+        title: 'Security cameras',
+        desc: 'Supply and installation of security cameras.',
+        details: [
+          { label: 'Lead time', value: '6 to 8 weeks minimum, as the order is placed abroad' },
+        ],
+      },
     ],
   },
   projects: {
     label: '// PROJECTS',
     title: 'Projects, documented step by step.',
+    more: 'See details',
     items: [
       { status: 'PLANNED', title: 'IoT monitoring for shops', desc: 'ESP32 sensors, Python API, dashboard, Flutter app and an Odoo module.', stack: 'ESP32 · Python · Docker · Flutter · Odoo' },
       { status: 'IN PROGRESS', title: 'This portfolio', desc: 'Bilingual site deployed automatically with Docker and GitHub Actions.', stack: 'Docker · GitHub Actions · GitHub Pages' },
       { status: 'SOON', title: 'WordPress demo on Docker', desc: 'Template site for a small business, built on a containerized WordPress stack.', stack: 'WordPress · Docker' },
     ],
+  },
+  projectIot: {
+    path: 'projects/iot',
+    label: '// PROJECT',
+    title: 'IoT monitoring for shops',
+    status: 'PLANNED',
+    intro: 'A shopkeeper cannot watch the temperature of a freezer or a stockroom around the clock. This project plans a small connected device that measures, records and warns when something goes wrong.',
+    chainTitle: 'The technical chain',
+    steps: [
+      { title: 'DHT11 sensor', desc: 'Measures temperature and humidity.' },
+      { title: 'ESP32 (C / C++)', desc: 'Reads the sensor and sends the readings over Wi-Fi.' },
+      { title: 'Python API in Docker', desc: 'Receives, stores and checks the readings.' },
+      { title: 'Web dashboard', desc: 'Shows the readings and their history.' },
+      { title: 'Mobile alert (Flutter)', desc: 'Warns when a threshold is exceeded.' },
+      { title: 'Odoo module', desc: "Links the alerts to the shop's management." },
+    ],
+    progressTitle: 'Where does the project stand?',
+    progress: 'The project is at the planning stage: its backlog is prepared in Jira. Nothing has been published yet; this page will be updated at each stage.',
+    stages: ['Planning and Jira backlog', 'Prototype: sensor and ESP32', 'API and dashboard', 'Mobile alert', 'Odoo module and documentation'],
+    back: 'Back to projects',
   },
   method: {
     label: '// METHOD',

@@ -1,0 +1,73 @@
+---
+import { messages, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = messages[lang].projects;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const detail = `${base}/${lang}/${messages[lang].projectIot.path}/`;
+---
+<section id="projects">
+  <div class="inner">
+    <p class="label">{p.label}</p>
+    <h2>{p.title}</h2>
+    <div class="cards">
+      {p.items.map((item, i) => (
+        <article class="card">
+          <p class="status">{item.status}</p>
+          <h3>{item.title}</h3>
+          <p class="desc">{item.desc}</p>
+          <p class="stack">{item.stack}</p>
+          {i === 0 && <a class="more" href={detail}>{p.more} →</a>}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  section { border-bottom: 1px solid var(--color-line); scroll-margin-top: var(--space-5); }
+  .inner { max-width: var(--max-width); margin: 0 auto; padding: var(--space-8) var(--gutter); }
+  .label { margin: 0 0 var(--space-4); font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.12em; color: var(--color-accent); }
+  h2 {
+    margin: 0 0 var(--space-7);
+    max-width: 760px;
+    font-size: clamp(30px, 8vw, 54px);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+  }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--space-4); }
+  .card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+  }
+  .status {
+    align-self: flex-start;
+    margin: 0;
+    padding: 4px 10px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--color-accent);
+  }
+  h3 { margin: 0; font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; }
+  .desc { margin: 0; flex-grow: 1; font-size: 16px; color: var(--color-text-2); }
+  .more { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 500; }
+  .stack {
+    margin: 0;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-line);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-text-3);
+  }
+</style>
