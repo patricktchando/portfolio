@@ -1,8 +1,8 @@
 ---
 import { languages, type Lang } from '../i18n/ui';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; alt?: Partial<Record<Lang, string>> }
+const { lang, alt = {} } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const codes = Object.keys(languages) as Lang[];
@@ -12,7 +12,7 @@ const codes = Object.keys(languages) as Lang[];
     code === lang ? (
       <span class="item active" aria-current="true" lang={code}>{code.toUpperCase()}</span>
     ) : (
-      <a class="item" href={`${base}/${code}/`} hreflang={code} lang={code} aria-label={languages[code]}>
+      <a class="item" href={`${base}/${alt[code] ?? code}/`} hreflang={code} lang={code} aria-label={languages[code]}>
         {code.toUpperCase()}
       </a>
     )
