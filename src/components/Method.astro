@@ -4,6 +4,8 @@ import { messages, type Lang } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const m = messages[lang].method;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const backlogHref = `${base}/${lang}/${messages[lang].backlog.path}/`;
 ---
 <section id="method">
   <div class="inner">
@@ -13,6 +15,7 @@ const m = messages[lang].method;
     <ol class="steps">
       {m.steps.map((step) => <li>{step}</li>)}
     </ol>
+    <a class="more" href={backlogHref}>{m.backlogLink} →</a>
   </div>
 </section>
 
@@ -29,6 +32,7 @@ const m = messages[lang].method;
     font-weight: 700;
   }
   .sub { margin: 0 0 var(--space-7); max-width: 680px; font-size: 18px; color: var(--color-text-2); }
+  .more { display: inline-flex; align-items: center; min-height: var(--tap); margin-top: var(--space-5); font-weight: 500; }
   .steps {
     margin: 0;
     padding: 0;
