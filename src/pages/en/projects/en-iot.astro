@@ -1,0 +1,13 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ProjectIot from '../../../components/ProjectIot.astro';
+import { en } from '../../../i18n/en';
+---
+<Base
+  lang="en"
+  title={`${en.projectIot.title} – Senior Dev iTech`}
+  description={en.projectIot.intro}
+  alt={{ fr: 'fr/projets/iot', en: `en/${en.projectIot.path}` }}
+>
+  <ProjectIot lang="en" />
+</Base>
