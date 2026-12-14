@@ -94,7 +94,7 @@ export const fr = {
     ],
   },
   projectIot: {
-    path: 'projets/iot',
+    path: 'projects/fr-iot',
     label: '// PROJET',
     title: 'Surveillance IoT pour commerces',
     status: 'PLANIFIÉ',

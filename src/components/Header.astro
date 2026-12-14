@@ -2,16 +2,16 @@
 import { messages, type Lang } from '../i18n/ui';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; alt?: Partial<Record<Lang, string>> }
+const { lang, alt } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const nav = messages[lang].nav;
 const links = [
-  { href: '#services', label: nav.services },
-  { href: '#projects', label: nav.projects },
-  { href: '#method', label: nav.method },
-  { href: '#contact', label: nav.contact },
+  { href: `${base}/${lang}/#services`, label: nav.services },
+  { href: `${base}/${lang}/#projects`, label: nav.projects },
+  { href: `${base}/${lang}/#method`, label: nav.method },
+  { href: `${base}/${lang}/#contact`, label: nav.contact },
 ];
 ---
 <header>
@@ -30,7 +30,7 @@ const links = [
     </a>
     <nav aria-label={lang === 'fr' ? 'Navigation principale' : 'Main navigation'}>
       {links.map((l) => <a class="link" href={l.href}>{l.label}</a>)}
-      <LanguageSwitcher lang={lang} />
+      <LanguageSwitcher lang={lang} alt={alt} />
     </nav>
   </div>
 </header>

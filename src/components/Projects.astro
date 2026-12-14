@@ -4,18 +4,21 @@ import { messages, type Lang } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const p = messages[lang].projects;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const detail = `${base}/${lang}/${messages[lang].projectIot.path}/`;
 ---
 <section id="projects">
   <div class="inner">
     <p class="label">{p.label}</p>
     <h2>{p.title}</h2>
     <div class="cards">
-      {p.items.map((item) => (
+      {p.items.map((item, i) => (
         <article class="card">
           <p class="status">{item.status}</p>
           <h3>{item.title}</h3>
           <p class="desc">{item.desc}</p>
           <p class="stack">{item.stack}</p>
+          {i === 0 && <a class="more" href={detail}>{p.more} →</a>}
         </article>
       ))}
     </div>
@@ -58,6 +61,7 @@ const p = messages[lang].projects;
   }
   h3 { margin: 0; font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; }
   .desc { margin: 0; flex-grow: 1; font-size: 16px; color: var(--color-text-2); }
+  .more { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 500; }
   .stack {
     margin: 0;
     padding-top: var(--space-3);
