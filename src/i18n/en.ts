@@ -96,7 +96,7 @@ export const en: Messages = {
     ],
   },
   projectIot: {
-    path: 'projects/iot',
+    path: 'projects/en-iot',
     label: '// PROJECT',
     title: 'IoT monitoring for shops',
     status: 'PLANNED',
