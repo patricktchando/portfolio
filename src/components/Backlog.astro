@@ -1,0 +1,124 @@
+---
+import { messages, type Lang } from '../i18n/ui';
+import { backlog, backlogDate, type BacklogItem } from '../data/backlog';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const b = messages[lang].backlog;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const title = (i: BacklogItem) => i[lang];
+const children = (n: number) => backlog.filter((i) => i.parent === n);
+const epics = backlog.filter((i) => i.type === 'epic');
+const subtasks = backlog.filter((i) => i.type === 'subtask');
+const done = subtasks.filter((i) => i.status === 'done').length;
+
+const hours = (min: number) => {
+  if (min < 60) return `${min} min`;
+  const h = Math.floor(min / 60);
+  const m = min % 60;
+  return m ? `${h} h ${String(m).padStart(2, '0')}` : `${h} h`;
+};
+const sprints = [1, 2, 3, 4].map((n) => {
+  const items = subtasks.filter((i) => i.sprint === n);
+  return {
+    n,
+    minutes: items.reduce((s, i) => s + i.minutes, 0),
+    done: items.filter((i) => i.status === 'done').length,
+    total: items.length,
+  };
+});
+const date = new Intl.DateTimeFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', { dateStyle: 'long' }).format(new Date(backlogDate));
+const typeLabel = { epic: b.epic, story: b.story, task: b.task, subtask: '' } as const;
+const mark = { todo: '○', doing: '◐', done: '●' } as const;
+---
+<main id="top">
+  <div class="inner">
+    <a class="back" href={`${base}/${lang}/#method`}>← {b.back}</a>
+    <p class="label">{b.label}</p>
+    <h1>{b.title}</h1>
+    <p class="intro">{b.intro}</p>
+    <p class="meta">
+      <span>{b.owner} : {b.ownerName}</span>
+      <span>{b.updated} {date}</span>
+      <span>{done} / {subtasks.length} {b.progress}</span>
+    </p>
+
+    <h2>{b.sprintsTitle}</h2>
+    <ul class="sprints">
+      {sprints.map((s) => (
+        <li>
+          <strong>{b.sprint} {s.n}</strong>
+          <span>{hours(s.minutes)}</span>
+          <span class="muted">{s.done} / {s.total}</span>
+        </li>
+      ))}
+    </ul>
+
+    {epics.map((epic) => (
+      <section class="epic">
+        <h2><span class="key">SDIP-{epic.n}</span> {title(epic)}</h2>
+        {children(epic.n).map((item) => (
+          <article class="item">
+            <h3>
+              <span class="key">SDIP-{item.n}</span>
+              <span class="type">{typeLabel[item.type]}</span>
+              {title(item)}
+            </h3>
+            <p class="tags">
+              <span class={`status ${item.status}`}>{mark[item.status]} {b.status[item.status]}</span>
+              {item.sprint && <span>{b.sprint} {item.sprint}</span>}
+            </p>
+            <ul class="subs">
+              {children(item.n).map((s) => (
+                <li>
+                  <span class={`status ${s.status}`} title={b.status[s.status]}>
+                    <span aria-hidden="true">{mark[s.status]}</span>
+                    <span class="sr">{b.status[s.status]}</span>
+                  </span>
+                  <span class="key">SDIP-{s.n}</span>
+                  <span class="txt">{title(s)}</span>
+                  <span class="time">{hours(s.minutes)}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </section>
+    ))}
+  </div>
+</main>
+
+<style>
+  .inner { max-width: 960px; margin: 0 auto; padding: var(--space-8) var(--gutter); }
+  .back { display: inline-flex; align-items: center; min-height: var(--tap); margin-bottom: var(--space-5); font-weight: 500; }
+  .label { margin: 0 0 var(--space-4); font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.12em; color: var(--color-accent); }
+  h1 { margin: 0 0 var(--space-4); font-size: clamp(30px, 7vw, 50px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; }
+  .intro { margin: 0 0 var(--space-4); font-size: 18px; color: var(--color-text-2); }
+  .meta { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: 0 0 var(--space-8); font-family: var(--font-mono); font-size: 13px; color: var(--color-text-3); }
+  h2 { margin: 0 0 var(--space-4); font-size: clamp(22px, 4.5vw, 30px); letter-spacing: -0.02em; }
+  .sprints { margin: 0 0 var(--space-8); padding: 0; list-style: none; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+  .sprints li { display: flex; flex-direction: column; gap: 4px; padding: var(--space-4) var(--space-5); background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-lg); }
+  .sprints strong { font-size: 18px; }
+  .muted { color: var(--color-text-3); font-family: var(--font-mono); font-size: 13px; }
+  .epic { margin-bottom: var(--space-8); }
+  .key { font-family: var(--font-mono); font-size: 0.6em; font-weight: 500; letter-spacing: 0.04em; color: var(--color-accent); margin-right: var(--space-2); white-space: nowrap; }
+  .item { margin-bottom: var(--space-4); padding: var(--space-5); background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-lg); }
+  h3 { margin: 0 0 var(--space-2); font-size: 17px; line-height: 1.35; font-weight: 600; }
+  h3 .key { font-size: 12px; }
+  .type { margin-right: var(--space-2); padding: 1px 8px; border: 1px solid var(--color-line-strong); border-radius: 999px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-2); }
+  .tags { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0 0 var(--space-3); font-family: var(--font-mono); font-size: 12px; color: var(--color-text-2); }
+  .status.done { color: var(--color-accent); }
+  .status.doing { color: var(--color-text); }
+  .status.todo { color: var(--color-text-3); }
+  .subs { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+  .subs li { display: grid; grid-template-columns: auto auto 1fr auto; align-items: baseline; gap: var(--space-3); padding: var(--space-2) 0; border-top: 1px solid var(--color-line); font-size: 15px; }
+  .subs .key { font-size: 12px; margin: 0; }
+  .time { font-family: var(--font-mono); font-size: 12px; color: var(--color-text-3); white-space: nowrap; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 560px) {
+    .subs li { grid-template-columns: auto 1fr auto; }
+    .subs .key { grid-column: 2 / 4; grid-row: 1; }
+    .subs .txt { grid-column: 2; }
+  }
+</style>

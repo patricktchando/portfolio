@@ -1,7 +1,10 @@
+
 ---
 import type { Lang } from '../i18n/ui';
 import Hero from './Hero.astro';
 import Services from './Services.astro';
+import Projects from './Projects.astro';
+import Method from './Method.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -9,4 +12,7 @@ const { lang } = Astro.props;
 <main id="top">
   <Hero lang={lang} />
   <Services lang={lang} />
+  <Projects lang={lang} />
+  <Method lang={lang} />
 </main>
+EOF
