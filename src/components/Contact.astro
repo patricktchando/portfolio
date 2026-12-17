@@ -1,6 +1,7 @@
 ---
 import { messages, type Lang } from '../i18n/ui';
-import { whatsappLink } from '../data/contact';
+import { whatsappLink, contact } from '../data/contact';
+import ContactForm from './ContactForm.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -24,6 +25,7 @@ const link = whatsappLink(lang);
     )}
     <p class="note">{c.hours}</p>
     <p class="note">{c.area}</p>
+    {contact.formAccessKey && <ContactForm lang={lang} />}
   </div>
 </section>
 

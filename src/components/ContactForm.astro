@@ -1,0 +1,141 @@
+---
+import { messages, type Lang } from '../i18n/ui';
+import { contact } from '../data/contact';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const f = messages[lang].contactForm;
+const id = `cf-${lang}`;
+---
+<div class="wrap">
+  <h3>{f.title}</h3>
+  <form
+    class="form"
+    method="POST"
+    action={contact.formEndpoint}
+    data-endpoint={contact.formEndpoint}
+    data-sending={f.sending}
+    data-ok={f.ok}
+    data-error={f.error}
+    data-mail-subject={f.mailSubject}
+  >
+    <input type="hidden" name="access_key" value={contact.formAccessKey} />
+    <input type="hidden" name="from_name" value="Portfolio Senior Dev iTech" />
+    <input type="hidden" name="subject" value={f.mailSubject} />
+    <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+    <div class="field">
+      <label for={`${id}-name`}>{f.name}</label>
+      <input id={`${id}-name`} name="name" type="text" required maxlength="100" autocomplete="name" />
+    </div>
+    <div class="field">
+      <label for={`${id}-email`}>{f.email}</label>
+      <input id={`${id}-email`} name="email" type="email" required maxlength="150" autocomplete="email" />
+    </div>
+    <div class="field">
+      <label for={`${id}-phone`}>{f.phone}</label>
+      <input id={`${id}-phone`} name="phone" type="tel" maxlength="30" autocomplete="tel" />
+    </div>
+    <div class="field">
+      <label for={`${id}-topic`}>{f.subject}</label>
+      <select id={`${id}-topic`} name="topic" required>
+        <option value="" selected disabled>{f.subjectPlaceholder}</option>
+        {f.topics.map((t) => <option value={t}>{t}</option>)}
+      </select>
+    </div>
+    <div class="field full">
+      <label for={`${id}-msg`}>{f.message}</label>
+      <textarea id={`${id}-msg`} name="message" required rows="5" maxlength="2000"></textarea>
+    </div>
+
+    <div class="actions full">
+      <button type="submit" class="send">{f.send}</button>
+      <p class="privacy">{f.privacy}</p>
+    </div>
+    <p class="status" role="status" aria-live="polite"></p>
+  </form>
+</div>
+
+<style>
+  .wrap { margin-top: var(--space-8); max-width: 760px; }
+  h3 { margin: 0 0 var(--space-5); font-size: clamp(22px, 4.5vw, 28px); letter-spacing: -0.02em; }
+  .form { display: grid; gap: var(--space-4); grid-template-columns: 1fr; padding: var(--space-5); background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-lg); }
+  @media (min-width: 640px) {
+    .form { grid-template-columns: 1fr 1fr; }
+    .full { grid-column: 1 / -1; }
+  }
+  .field { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+  label { font-size: 15px; font-weight: 500; color: var(--color-text-2); }
+  input, select, textarea {
+    width: 100%;
+    min-height: var(--tap);
+    padding: 10px 14px;
+    background: var(--color-bg);
+    color: var(--color-text);
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-md);
+    font: inherit;
+    font-size: 16px;
+  }
+  textarea { resize: vertical; }
+  .trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+  .send {
+    min-height: 52px;
+    padding: 0 var(--space-6);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    border: 0;
+    border-radius: var(--radius-lg);
+    font: inherit;
+    font-weight: 600;
+    font-size: 17px;
+    cursor: pointer;
+  }
+  .send:hover { background: var(--color-accent-hover); }
+  .send:disabled { opacity: 0.6; cursor: progress; }
+  .privacy { margin: 0; font-family: var(--font-mono); font-size: 13px; color: var(--color-text-3); }
+  .status { grid-column: 1 / -1; margin: 0; min-height: 1.5em; font-size: 16px; color: var(--color-text-2); }
+  .status.ok { color: var(--color-accent); }
+  .status.err { color: #ff9a9a; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.form[data-endpoint]').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('.status');
+    const button = form.querySelector<HTMLButtonElement>('button.send');
+    if (!status || !button) return;
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const topic = String(data.get('topic') ?? '');
+      data.set('subject', `${form.dataset.mailSubject ?? 'Portfolio'} – ${topic}`);
+      const payload = Object.fromEntries(data.entries());
+
+      button.disabled = true;
+      status.className = 'status';
+      status.textContent = form.dataset.sending ?? '';
+      try {
+        const res = await fetch(form.dataset.endpoint ?? '', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const json = (await res.json()) as { success?: boolean };
+        if (res.ok && json.success) {
+          form.reset();
+          status.className = 'status ok';
+          status.textContent = form.dataset.ok ?? '';
+        } else {
+          throw new Error('send failed');
+        }
+      } catch {
+        status.className = 'status err';
+        status.textContent = form.dataset.error ?? '';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  });
+</script>
