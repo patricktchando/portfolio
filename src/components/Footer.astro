@@ -1,0 +1,50 @@
+---
+import { messages, type Lang } from '../i18n/ui';
+import { social } from '../data/social';
+import SocialIcon from './SocialIcon.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const links = social.filter((s) => s.url);
+---
+<footer>
+  <div class="inner">
+    <p class="copy">{messages[lang].footer}</p>
+    {links.length > 0 && (
+      <ul class="social">
+        {links.map((s) => (
+          <li>
+            <a href={s.url}><SocialIcon name={s.id} size={22} /></a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</footer>
+
+<style>
+  footer { border-top: 1px solid var(--color-line); }
+  .inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--space-6) var(--gutter);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+  .copy { margin: 0; font-family: var(--font-mono); font-size: 13px; color: var(--color-text-3); }
+  .social { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--tap);
+    height: var(--tap);
+    color: var(--color-text-2);
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-sm);
+  }
+  .social a:hover { color: var(--color-accent); border-color: var(--color-accent); }
+</style>
