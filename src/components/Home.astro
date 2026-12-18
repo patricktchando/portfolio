@@ -4,6 +4,7 @@ import Hero from './Hero.astro';
 import Services from './Services.astro';
 import Projects from './Projects.astro';
 import Method from './Method.astro';
+import Contact from './Contact.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -13,4 +14,5 @@ const { lang } = Astro.props;
   <Services lang={lang} />
   <Projects lang={lang} />
   <Method lang={lang} />
+  <Contact lang={lang} />
 </main>
