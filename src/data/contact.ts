@@ -6,8 +6,7 @@
 //            Laisser vide ('') tant que le numéro n'est pas choisi : le bouton WhatsApp sera alors masqué.
 export const contact = {
   whatsapp: '237691669685',
-  formAccessKey: '',
-  formEndpoint: 'https://api.web3forms.com/submit',
+  formKey: '7300aad11e0f0f4caeceaf8b1cc89bb7',
   // Message pré-rempli quand le visiteur clique sur le bouton WhatsApp.
   whatsappMessage: {
     fr: 'Bonjour, je vous contacte depuis votre portfolio.',
