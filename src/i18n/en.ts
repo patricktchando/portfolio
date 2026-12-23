@@ -174,6 +174,10 @@ export const en: Messages = {
     privacy: 'Your data is used only to reply to you.',
     mailSubject: 'Portfolio',
   },
+  social: {
+    label: 'Social networks',
+    newTab: 'opens in a new tab',
+  },
   footer: '© 2026 Senior Dev iTech · Tchando Patrick Junior · Douala, Cameroon',
   common: {
     soon: 'Site under construction',
