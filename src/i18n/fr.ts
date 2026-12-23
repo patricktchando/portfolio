@@ -172,6 +172,10 @@ export const fr = {
     privacy: 'Vos données servent uniquement à vous répondre.',
     mailSubject: 'Portfolio',
   },
+  social: {
+    label: 'Réseaux sociaux',
+    newTab: 's’ouvre dans un nouvel onglet',
+  },
   footer: '© 2026 Senior Dev iTech · Tchando Patrick Junior · Douala, Cameroun',
   common: {
     soon: 'Site en construction',
